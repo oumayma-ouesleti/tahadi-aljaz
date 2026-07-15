@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  box-sizing: border-box;
+}
+
+html, body {
+  direction: rtl;
+  background-color: #F8F7F4;
+  color: #1a1a2e;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F2E8CF; border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: #5B8A72; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #4a7360; }
+
+/* Card base */
+.card {
+  @apply bg-white rounded-3xl shadow-card p-6 transition-all duration-300;
+}
+.card:hover {
+  @apply shadow-card-hover;
+}
+
+/* Sidebar link */
+.sidebar-link {
+  @apply flex items-center gap-3 px-4 py-3 rounded-2xl text-gray-600 
+         font-medium transition-all duration-200 hover:bg-secondary 
+         hover:text-primary cursor-pointer text-sm;
+}
+.sidebar-link.active {
+  @apply bg-primary text-white shadow-glow;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-primary text-white font-semibold px-6 py-3 rounded-2xl
+         hover:bg-primary-dark transition-all duration-200 
+         shadow-glow hover:shadow-none active:scale-95;
+}
+.btn-secondary {
+  @apply bg-secondary text-primary font-semibold px-6 py-3 rounded-2xl
+         hover:bg-primary hover:text-white transition-all duration-200 active:scale-95;
+}
+.btn-accent {
+  @apply bg-accent text-white font-semibold px-6 py-3 rounded-2xl
+         hover:opacity-90 transition-all duration-200 active:scale-95;
+}
+.btn-danger {
+  @apply bg-danger text-white font-semibold px-6 py-3 rounded-2xl
+         hover:opacity-90 transition-all duration-200 active:scale-95;
+}
+
+/* Input style */
+.input-field {
+  @apply w-full bg-secondary/60 border border-secondary rounded-2xl 
+         px-4 py-3 text-gray-800 placeholder-gray-400
+         focus:outline-none focus:ring-2 focus:ring-primary/40 
+         focus:border-primary transition-all duration-200;
+}
+
+/* Badge */
+.badge {
+  @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold;
+}
+
+/* XP Bar */
+.xp-bar {
+  @apply h-2 bg-secondary rounded-full overflow-hidden;
+}
+.xp-bar-fill {
+  @apply h-full bg-gradient-to-r from-primary to-accent rounded-full 
+         transition-all duration-700 ease-out;
+}
+
+/* Progress ring */
+.progress-circle {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* Task card */
+.task-card {
+  @apply bg-white rounded-2xl p-4 shadow-sm border border-gray-100
+         hover:shadow-card transition-all duration-200 cursor-pointer;
+}
+.task-card.completed {
+  @apply bg-success/5 border-success/20;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(-5deg); }
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.float-1 { animation: float 4s ease-in-out infinite; }
+.float-2 { animation: floatReverse 5s ease-in-out infinite; }
+.float-3 { animation: float 6s ease-in-out infinite; }
+.star-twinkle { animation: starTwinkle 2s ease-in-out infinite; }
+
+/* Confetti canvas */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Category colors */
+.cat-study { @apply bg-blue-100 text-blue-700; }
+.cat-project { @apply bg-purple-100 text-purple-700; }
+.cat-sport { @apply bg-green-100 text-green-700; }
+.cat-worship { @apply bg-yellow-100 text-yellow-700; }
+.cat-health { @apply bg-red-100 text-red-700; }
+.cat-quran { @apply bg-emerald-100 text-emerald-700; }
+.cat-dev { @apply bg-indigo-100 text-indigo-700; }
+.cat-other { @apply bg-gray-100 text-gray-700; }
+
+/* Win overlay */
+.win-overlay {
+  @apply fixed inset-0 flex items-center justify-center z-50;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+}
+
+/* Streak fire */
+.streak-fire {
+  display: inline-block;
+  animation: float 1s ease-in-out infinite;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply w-8 h-8 border-4 border-secondary border-t-primary rounded-full;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Notification dot */
+.notif-dot {
+  @apply absolute -top-1 -left-1 w-4 h-4 bg-danger rounded-full 
+         flex items-center justify-center text-white text-xs font-bold;
+}
+
+/* VS badge */
+.vs-badge {
+  @apply w-12 h-12 rounded-full bg-accent flex items-center justify-center
+         text-white font-black text-lg shadow-lg;
+}
+
+/* Avatar circle */
+.avatar-circle {
+  @apply rounded-full flex items-center justify-center text-3xl
+         shadow-lg border-4 border-white;
+}
+
+/* Dark mode overrides */
+.dark body { background-color: #0f172a; color: #e2e8f0; }
+.dark .card { @apply bg-slate-800 border-slate-700; }
+.dark .sidebar-link { @apply text-slate-300 hover:bg-slate-700 hover:text-white; }
+.dark .input-field { @apply bg-slate-700 border-slate-600 text-white placeholder-slate-400; }
